@@ -1,4 +1,4 @@
-﻿@startuml
+@startuml
 actor "Гость" as User
 boundary "Форма регистрации" as Form
 control "Register" as View
