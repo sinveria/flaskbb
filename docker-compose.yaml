@@ -1,0 +1,25 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:5000:5000"
+    environment:
+      FLASKBB_CONFIG: /app/flaskbb.cfg
+    volumes:
+      - flaskbb_data:/app/instance
+
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles:
+      - test
+    entrypoint: []
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    command: ["uv", "run", "--python", "3.12", "pytest", "-n", "0", "tests/test_lab4_topic.py"]
+
+volumes:
+  flaskbb_data:
