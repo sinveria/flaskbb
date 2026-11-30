@@ -1,4 +1,4 @@
-﻿@startuml
+@startuml
 actor "Зарегистрированный пользователь" as User
 boundary "Форма создания темы" as Form
 control "NewTopic" as View
