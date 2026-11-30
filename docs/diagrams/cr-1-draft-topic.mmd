@@ -1,0 +1,11 @@
+flowchart TD
+    U[Пользователь] --> V[Маршруты форума<br/>flaskbb/forum/views.py]
+    V --> F[Формы темы<br/>flaskbb/forum/forms.py]
+    F --> S[Сохранение TopicForm]
+    S --> M[Модели Topic и Post<br/>flaskbb/forum/models.py]
+    M --> DB[(База данных)]
+    V --> T[Шаблоны форума]
+    T --> U
+    V -. будущая операция .-> D[Логика DraftTopic]
+    D -. новая модель .-> DB
+    T -. кнопка черновика .-> V
